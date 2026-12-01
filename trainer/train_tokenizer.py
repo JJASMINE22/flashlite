@@ -60,7 +60,8 @@ def train(
     )
     tokenizer.train_from_iterator(
         generate_text(args.data_dir, limit=args.sample_size),
-        trainer=trainer
+        trainer=trainer,
+        length=args.max_length
     )
 
     tokenizer.decoder = decoders.ByteLevel()
